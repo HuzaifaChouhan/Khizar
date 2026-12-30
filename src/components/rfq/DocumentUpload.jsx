@@ -1,7 +1,7 @@
+import { RFQSectionHeading } from './RFQFields.jsx'
 import { useRef, useState } from 'react'
 import { AlertCircle, FileText, Upload, X } from 'lucide-react'
 import SectionNote from '../SectionNote.jsx'
-import RFQSectionHeading from './RFQSectionHeading.jsx'
 import { rfqUpload } from '../../data/rfqData.js'
 import {
   formatFileSize,

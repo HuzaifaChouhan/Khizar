@@ -1,12 +1,13 @@
-import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Calendar, User } from 'lucide-react'
-import PageLayout from '../components/PageLayout.jsx'
+import { Link, useParams } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb.jsx'
+import PageLayout from '../components/PageLayout.jsx'
 import PlaceholderText from '../components/PlaceholderText.jsx'
 import Reveal from '../components/Reveal.jsx'
-import RelatedArticles from '../components/articles/RelatedArticles.jsx'
+import SectionHeading from '../components/SectionHeading.jsx'
+import ArticleCard from '../components/articles/ArticleCard.jsx'
 import ArticlesCTA from '../components/articles/ArticlesCTA.jsx'
-import { getArticleBySlug } from '../data/articlesData.js'
+import { getArticleBySlug, getRelatedArticles } from '../data/articlesData.js'
 
 export default function ArticleDetails() {
   const { slug } = useParams()
@@ -140,5 +141,29 @@ export default function ArticleDetails() {
       <RelatedArticles article={article} />
       <ArticlesCTA />
     </PageLayout>
+  )
+}
+
+// Sections used only on this page.
+
+function RelatedArticles({ article }) {
+  const related = getRelatedArticles(article, 3)
+
+  if (!related.length) return null
+
+  return (
+    <section className="bg-mist py-20 md:py-24 lg:py-28">
+      <div className="container-x">
+        <SectionHeading align="left" eyebrow="Explore More" title="Related Articles" />
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((item, index) => (
+            <Reveal key={item.id} delay={index * 0.08} className="h-full">
+              <ArticleCard article={item} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }

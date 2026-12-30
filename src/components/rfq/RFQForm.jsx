@@ -2,11 +2,13 @@ import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, Info, LoaderCircle, Send } from 'lucide-react'
 import Reveal from '../Reveal.jsx'
 import SectionHeading from '../SectionHeading.jsx'
-import CustomerInformation from './CustomerInformation.jsx'
-import ProductRequirements from './ProductRequirements.jsx'
-import DeliveryRequirements from './DeliveryRequirements.jsx'
+import {
+  CustomerInformation,
+  ProductRequirements,
+  DeliveryRequirements,
+  AdditionalInformation,
+} from './RFQSections.jsx'
 import DocumentUpload from './DocumentUpload.jsx'
-import AdditionalInformation from './AdditionalInformation.jsx'
 import RFQReview from './RFQReview.jsx'
 import { rfqIntro, rfqUpload } from '../../data/rfqData.js'
 import {
@@ -444,8 +446,11 @@ export default function RFQForm() {
                   <span className="hidden sm:block" aria-hidden="true" />
                 )}
 
+                {/* The keys stop React reusing the Continue button as the Submit button,
+                    which would submit the form on the same click. */}
                 {step < STEPS.length - 1 ? (
                   <button
+                    key="next"
                     type="button"
                     onClick={handleNext}
                     className="btn btn-gold group w-full sm:w-auto"
@@ -459,6 +464,7 @@ export default function RFQForm() {
                   </button>
                 ) : (
                   <button
+                    key="submit"
                     type="submit"
                     disabled={isSubmitting || isSuccess}
                     aria-busy={isSubmitting}

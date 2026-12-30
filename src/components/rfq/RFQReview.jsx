@@ -1,5 +1,5 @@
+import { RFQSectionHeading } from './RFQFields.jsx'
 import { Pencil } from 'lucide-react'
-import RFQSectionHeading from './RFQSectionHeading.jsx'
 import { formatFileSize } from './rfqValidation.js'
 
 const displayValue = (value) => {

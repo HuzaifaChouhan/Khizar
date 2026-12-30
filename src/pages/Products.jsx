@@ -1,24 +1,14 @@
+import { ArrowRight, ChevronDown, Image as ImageIcon, RotateCcw, Search, SearchX, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
-import PageLayout from '../components/PageLayout.jsx'
 import CTA from '../components/CTA.jsx'
-import ProductsHero from '../components/products/ProductsHero.jsx'
-import CatalogueIntro from '../components/products/CatalogueIntro.jsx'
-import ProductSearch from '../components/products/ProductSearch.jsx'
-import ProductFilters from '../components/products/ProductFilters.jsx'
-import ProductSort from '../components/products/ProductSort.jsx'
-import ProductGrid from '../components/products/ProductGrid.jsx'
-import ProductEmptyState from '../components/products/ProductEmptyState.jsx'
-import ProductCategoryCard from '../components/products/ProductCategoryCard.jsx'
+import PageHero from '../components/PageHero.jsx'
+import PageLayout from '../components/PageLayout.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import { productEnquiryMessage, productsData } from '../data/productsData.js'
-import {
-  PRODUCT_DIVISIONS,
-  getCategoryByName,
-  productCategories,
-} from '../data/productCategories.js'
+import ProductGrid from '../components/products/ProductGrid.jsx'
+import { PRODUCT_DIVISIONS, getCategoryByName, productCategories } from '../data/productCategories.js'
+import { catalogueIntro, productEnquiryMessage, productsData, productsHero } from '../data/productsData.js'
 
 const ALL_PRODUCTS = 'All Products'
 const ALL_SUBCATEGORIES = 'All Subcategories'
@@ -295,5 +285,274 @@ export default function Products() {
         subtitle={productEnquiryMessage}
       />
     </PageLayout>
+  )
+}
+
+// Sections used only on this page.
+
+function ProductsHero() {
+  return (
+    <PageHero
+      title={productsHero.title}
+      description={productsHero.description}
+      image={productsHero.image}
+      imageAlt={productsHero.imageAlt}
+      currentPage="Products"
+      label="Our Products"
+      plainDescription
+    />
+  )
+}
+
+function CatalogueIntro() {
+  return (
+    <section className="bg-white py-20 md:py-28 lg:py-32">
+      <div className="container-x grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-16">
+        <div className="lg:col-span-5">
+          <SectionHeading align="left" eyebrow={catalogueIntro.eyebrow} title={catalogueIntro.title} />
+        </div>
+        <Reveal delay={0.16} className="lg:col-span-7 lg:pt-9">
+          <div className="border-l-2 border-gold pl-5 sm:pl-6">
+            <p className="text-base leading-relaxed text-steel/85 sm:text-lg">
+              {catalogueIntro.content}
+            </p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+function ProductCategoryCard({ category, productCount }) {
+  // Categories with an unconfirmed division keep the availability-on-enquiry
+  // label even when product entries are listed.
+  const countLabel =
+    category.division === 'unconfirmed'
+      ? 'Enquire for Availability'
+      : productCount > 0
+        ? `${productCount} ${productCount === 1 ? 'Product' : 'Products'}`
+        : 'Enquire for Availability'
+  const hasImage = Boolean(category.image)
+
+  return (
+    <Link
+      to={`/products/category/${category.slug}`}
+      aria-label={
+        productCount > 0
+          ? `View ${category.name} category, ${productCount} products`
+          : `View ${category.name} category`
+      }
+      className="group relative flex h-full flex-col overflow-hidden rounded-sm border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/70 hover:shadow-[0_24px_45px_-22px_rgba(11,22,40,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-muted"
+    >
+      <span
+        className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100"
+        aria-hidden="true"
+      />
+
+      <div className="relative aspect-[16/10] overflow-hidden bg-mist">
+        {hasImage ? (
+          <>
+            <img
+              src={category.image}
+              alt={category.imageAlt}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+            />
+            {category.illustrativeImage && (
+              <span className="pointer-events-none absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-steel shadow-sm">
+                Illustrative render
+              </span>
+            )}
+          </>
+        ) : (
+          <div className="flex h-full w-full items-center justify-center p-4">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-gold-muted/70 bg-white/60 px-4 text-center">
+              <ImageIcon size={28} className="text-gold-muted" aria-hidden="true" />
+              <span className="text-xs italic text-steel">[Category Image]</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-steel/70">
+                Image Pending
+              </span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-display text-lg font-bold leading-snug text-navy">
+          {category.name}
+        </h3>
+        <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-steel">
+          {countLabel}
+        </p>
+        {category.description && (
+          <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
+            {category.description}
+          </p>
+        )}
+
+        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-navy">
+          {productCount > 0 ? 'View Products' : 'View Category'}
+          <ArrowRight
+            size={16}
+            aria-hidden="true"
+            className="text-gold-muted transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </span>
+      </div>
+    </Link>
+  )
+}
+
+function ProductSearch({ value, onChange, onClear }) {
+  return (
+    <form role="search" onSubmit={(event) => event.preventDefault()}>
+      <label
+        htmlFor="product-search"
+        className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-steel"
+      >
+        Search Products
+      </label>
+      <div className="relative">
+        <Search
+          size={18}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-steel/60"
+        />
+        <input
+          id="product-search"
+          type="search"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder="Search products..."
+          autoComplete="off"
+          className="w-full rounded-md border border-slate-200 bg-white py-3 pl-11 pr-11 text-sm text-navy placeholder:text-slate-400 transition-colors duration-300 [&::-webkit-search-cancel-button]:appearance-none focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+        />
+        {value && (
+          <button
+            type="button"
+            onClick={onClear}
+            aria-label="Clear search"
+            className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-steel transition-colors duration-300 hover:bg-mist hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-muted"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </form>
+  )
+}
+
+const SORT_OPTIONS = [
+  { value: 'default', label: 'Default' },
+  { value: 'name-asc', label: 'Product Name: A–Z' },
+  { value: 'name-desc', label: 'Product Name: Z–A' },
+]
+
+function ProductSort({ value, onChange }) {
+  return (
+    <div>
+      <label
+        htmlFor="product-sort"
+        className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-steel"
+      >
+        Sort by
+      </label>
+      <div className="relative sm:w-60">
+        <select
+          id="product-sort"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className="w-full appearance-none rounded-md border border-slate-200 bg-white py-3 pl-4 pr-10 text-sm font-medium text-navy transition-colors duration-300 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+        >
+          {SORT_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          size={16}
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-steel"
+        />
+      </div>
+    </div>
+  )
+}
+
+function ProductFilters({
+  categories,
+  counts,
+  activeCategory,
+  onChange,
+  label = 'Filter by Category',
+  resetLabel = 'category',
+}) {
+  return (
+    <div role="group" aria-label={label}>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-steel">{label}</p>
+      <div className="-mx-1 mt-2 flex flex-nowrap gap-2 overflow-x-auto px-1 py-1.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        {categories.map((category) => {
+          const isActive = activeCategory === category
+          const count = counts?.[category]
+          const countLabel =
+            count !== undefined
+              ? `${category}, ${count} ${count === 1 ? 'product' : 'products'}`
+              : category
+
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => onChange(category)}
+              aria-pressed={isActive}
+              aria-label={countLabel}
+              className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-md border px-3.5 py-2 text-sm font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-muted ${
+                isActive
+                  ? 'border-gold bg-gold font-semibold text-navy'
+                  : 'border-slate-200 bg-white text-steel hover:border-gold/70 hover:text-navy'
+              }`}
+            >
+              {category}
+              {count !== undefined && (
+                <span
+                  aria-hidden="true"
+                  className={`ml-1.5 text-xs font-semibold tabular-nums ${
+                    isActive ? 'text-navy/70' : 'text-steel/70'
+                  }`}
+                >
+                  {count}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+function ProductEmptyState({ onClear }) {
+  return (
+    <div className="mt-8 flex flex-col items-center rounded-sm border border-dashed border-slate-300 bg-white px-6 py-16 text-center sm:py-20">
+      <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-mist text-steel">
+        <SearchX size={26} aria-hidden="true" />
+      </span>
+      <h3 className="mt-5 font-display text-xl font-bold text-navy sm:text-2xl">
+        No products found.
+      </h3>
+      <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+        Try a different search or clear the filters to see all products.
+      </p>
+      <button type="button" onClick={onClear} className="btn btn-dark group mt-7">
+        <RotateCcw
+          size={16}
+          aria-hidden="true"
+          className="transition-transform duration-300 group-hover:-rotate-45"
+        />
+        Clear Filters
+      </button>
+    </div>
   )
 }
