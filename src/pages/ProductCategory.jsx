@@ -1,5 +1,14 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowRight, Image as ImageIcon } from 'lucide-react'
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Image as ImageIcon,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react'
 import PageLayout from '../components/PageLayout.jsx'
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import ProductGrid from '../components/products/ProductGrid.jsx'
@@ -88,32 +97,7 @@ export default function ProductCategory() {
               </p>
             )}
 
-            <div className="mt-8 max-w-2xl overflow-hidden rounded-sm border border-slate-200 bg-white shadow-[0_24px_45px_-28px_rgba(11,22,40,0.4)]">
-              {category.image ? (
-                <>
-                  <img
-                    src={category.image}
-                    alt={category.imageAlt}
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                  {category.illustrativeImage && (
-                    <p className="border-t border-slate-200 bg-mist/60 px-4 py-2.5 text-xs text-steel">
-                      Illustrative render only. Not a photograph of a Khizar Forge and Fittings product.
-                    </p>
-                  )}
-                </>
-              ) : (
-                <div className="flex aspect-[16/9] w-full items-center justify-center bg-mist p-4">
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-gold-muted/70 bg-white/60 px-4 text-center">
-                    <ImageIcon size={30} className="text-gold-muted" aria-hidden="true" />
-                    <span className="text-xs italic text-steel">Image coming soon</span>
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-steel/70">
-                      Image Pending
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
+            <Gallery key={category.slug} slides={getSlides(category)} />
           </Reveal>
 
           {categoryProducts.length > 0 ? (
@@ -148,5 +132,162 @@ export default function ProductCategory() {
         subtitle={productEnquiryMessage}
       />
     </PageLayout>
+  )
+}
+
+// Used only on this page: image carousel with a full-size viewer.
+
+const roundButton =
+  'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-muted'
+
+// The category photo first, then any catalogue pages.
+function getSlides(category) {
+  const photo = category.image
+    ? [
+        {
+          title: category.name,
+          image: category.image,
+          alt: category.imageAlt,
+          illustrative: category.illustrativeImage,
+        },
+      ]
+    : []
+  const pages = (category.catalogue ?? []).map((page) => ({
+    ...page,
+    alt: `Catalogue page: ${page.title}`,
+  }))
+
+  return [...photo, ...pages]
+}
+
+function Gallery({ slides }) {
+  const [index, setIndex] = useState(0)
+  const [viewerOpen, setViewerOpen] = useState(false)
+  const slide = slides[index]
+
+  if (!slide) {
+    return (
+      <div className="mt-8 flex h-[280px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-gold-muted/70 bg-white text-center">
+        <ImageIcon size={30} className="text-gold-muted" aria-hidden="true" />
+        <span className="text-xs italic text-steel">Image coming soon</span>
+      </div>
+    )
+  }
+
+  const go = (step) => setIndex((index + step + slides.length) % slides.length)
+  const arrowClass = `${roundButton} absolute top-1/2 -translate-y-1/2 border-navy/15 bg-white/90 text-navy shadow-md`
+
+  return (
+    <div className="mt-8 overflow-hidden rounded-sm border border-slate-200 bg-white shadow-[0_24px_45px_-28px_rgba(11,22,40,0.4)]">
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setViewerOpen(true)}
+          aria-label={`Open full size: ${slide.title}`}
+          className="block h-[320px] w-full cursor-zoom-in sm:h-[460px] lg:h-[600px]"
+        >
+          <img src={slide.image} alt={slide.alt} className="h-full w-full object-contain" />
+        </button>
+
+        {slides.length > 1 && (
+          <>
+            <button type="button" onClick={() => go(-1)} aria-label="Previous image" className={`${arrowClass} left-3`}>
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => go(1)} aria-label="Next image" className={`${arrowClass} right-3`}>
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          </>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between gap-4 border-t border-slate-200 px-4 py-3 text-sm">
+        <p className="font-semibold text-navy" aria-live="polite">
+          {slide.title}
+        </p>
+        <p className="shrink-0 text-steel">
+          {index + 1} / {slides.length}
+        </p>
+      </div>
+
+      {slide.illustrative && (
+        <p className="border-t border-slate-200 bg-mist/60 px-4 py-2.5 text-xs text-steel">
+          Illustrative render only. Not a photograph of a Khizar Forge and Fittings product.
+        </p>
+      )}
+
+      {viewerOpen && (
+        <CatalogueViewer
+          pages={slides}
+          index={index}
+          onChange={setIndex}
+          onClose={() => setViewerOpen(false)}
+        />
+      )}
+    </div>
+  )
+}
+
+function CatalogueViewer({ pages, index, onChange, onClose }) {
+  const dialogRef = useRef(null)
+  const [zoomed, setZoomed] = useState(false)
+  const page = pages[index]
+
+  // A native modal dialog keeps keyboard focus inside and closes on Escape.
+  useEffect(() => {
+    dialogRef.current.showModal()
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [])
+
+  const go = (step) => {
+    setZoomed(false)
+    onChange((index + step + pages.length) % pages.length)
+  }
+
+  const darkButton = `${roundButton} border-white/20 text-white`
+
+  return (
+    <dialog
+      ref={dialogRef}
+      onClose={onClose}
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowLeft' && !zoomed) go(-1)
+        if (event.key === 'ArrowRight' && !zoomed) go(1)
+      }}
+      aria-label={`Image viewer: ${page.title}`}
+      className="m-auto h-[94svh] max-h-none w-[96vw] max-w-5xl overflow-hidden rounded-sm bg-navy p-0 backdrop:bg-ink/80"
+    >
+      <div className="flex h-full flex-col">
+        <div className="flex items-center gap-2 px-4 py-3 text-white">
+          <p className="mr-auto min-w-0 truncate text-sm font-semibold sm:text-base">
+            {page.title} ({index + 1}/{pages.length})
+          </p>
+          <button type="button" onClick={() => go(-1)} aria-label="Previous page" className={darkButton}>
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => go(1)} aria-label="Next page" className={darkButton}>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => setZoomed(!zoomed)} aria-label={zoomed ? 'Zoom out' : 'Zoom in'} className={darkButton}>
+            {zoomed ? <ZoomOut size={18} aria-hidden="true" /> : <ZoomIn size={18} aria-hidden="true" />}
+          </button>
+          <button type="button" onClick={() => dialogRef.current.close()} aria-label="Close viewer" className={darkButton}>
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-auto bg-white">
+          <img
+            key={page.image}
+            src={page.image}
+            alt={page.alt}
+            className={zoomed ? 'w-[200%] max-w-none sm:w-[160%]' : 'h-full w-full object-contain p-3'}
+          />
+        </div>
+      </div>
+    </dialog>
   )
 }

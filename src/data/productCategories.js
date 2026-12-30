@@ -1,6 +1,24 @@
 import industrialFlangesImage from '../assets/images/products/industrial-flanges.jpg'
 import valvesCategoryImage from '../assets/images/products/valves-category.jpg'
 import buttweldFittingsImage from '../assets/images/products/buttweld-fittings.jpg'
+import buttweldRangePage from '../assets/images/catalogue/buttweld-range.webp'
+import buttweldDimensionsPage from '../assets/images/catalogue/buttweld-dimensions.webp'
+import fittingTolerancesPage from '../assets/images/catalogue/fitting-tolerances.webp'
+import socketWeldDimensionsPage from '../assets/images/catalogue/socket-weld-dimensions.webp'
+import socketWeldTolerancesPage from '../assets/images/catalogue/socket-weld-tolerances.webp'
+import flangeClass150Page from '../assets/images/catalogue/flange-asme-150-300.webp'
+import flangeOverviewPage from '../assets/images/catalogue/flange-overview.webp'
+import flangeClass600Page from '../assets/images/catalogue/flange-asme-600-900.webp'
+import flangeClass1500Page from '../assets/images/catalogue/flange-asme-1500-2500.webp'
+import flangeBs10Page from '../assets/images/catalogue/flange-bs10.webp'
+import flangeDinBlindHighPage from '../assets/images/catalogue/flange-din-2527-nd25-40.webp'
+import flangeDin2576Page from '../assets/images/catalogue/flange-din-2576-2632.webp'
+import flangeDin2633Page from '../assets/images/catalogue/flange-din-2633.webp'
+import flangeDin2634Page from '../assets/images/catalogue/flange-din-2634-2642.webp'
+import flangeDin2635Page from '../assets/images/catalogue/flange-din-2635.webp'
+import flangeDinBlindLowPage from '../assets/images/catalogue/flange-din-2527-nd6-16.webp'
+import flangeJis5kPage from '../assets/images/catalogue/flange-jis-5k.webp'
+import flangeJis10kPage from '../assets/images/catalogue/flange-jis-10k.webp'
 import socketWeldFittingsImage from '../assets/images/products/socket-weld-fittings.jpg'
 import stainlessSteelPipesImage from '../assets/images/products/stainless-steel-pipes.jpg'
 import roundBarCategoryImage from '../assets/images/products/round-bar-category.jpg'
@@ -45,6 +63,12 @@ export const productCategories = [
     imageAlt: 'Stainless steel buttweld elbow, tee and reducer fittings with plain open ends on a clean studio background',
     description:
       'Buttweld fittings are welded end-to-end to pipes to change direction, branch, reduce or close a line. This range is manufactured in-house under IBR; materials and dimensions are confirmed for each enquiry.',
+    // Catalogue pages shown in the carousel. Add more here to show more.
+    catalogue: [
+      { title: 'Product Range & Materials', image: buttweldRangePage },
+      { title: 'Dimensions', image: buttweldDimensionsPage },
+      { title: 'Inspection Tolerances', image: fittingTolerancesPage },
+    ],
   },
   {
     id: 'category-7',
@@ -55,6 +79,10 @@ export const productCategories = [
     imageAlt: 'Stainless steel socket weld tee, coupling and cap fittings on a clean studio background',
     description:
       'Socket weld fittings use sockets that receive the pipe end for welding. They give compact welded connections for smaller and utility pipework and are manufactured in-house under IBR.',
+    catalogue: [
+      { title: 'Dimensions', image: socketWeldDimensionsPage },
+      { title: 'Inspection Tolerances', image: socketWeldTolerancesPage },
+    ],
   },
   {
     id: 'category-15',
@@ -75,6 +103,21 @@ export const productCategories = [
     imageAlt: 'Machined stainless steel forged flanges on a clean studio background',
     description:
       'Forged flanges provide bolted connections between pipes, equipment and valves. This range is manufactured in-house under IBR, with material and dimensions confirmed for each order.',
+    catalogue: [
+      { title: 'ANSI B16.5: Class 150 & 300', image: flangeClass150Page },
+      { title: 'Flanges & Forged Fittings: Materials & Range', image: flangeOverviewPage },
+      { title: 'ANSI B16.5: Class 600 & 900', image: flangeClass600Page },
+      { title: 'ANSI B16.5: Class 1500 & 2500', image: flangeClass1500Page },
+      { title: 'BS 10: Tables D, E, F & H', image: flangeBs10Page },
+      { title: 'DIN 2527 (ND 25 & 40) and DIN 2512 Facings', image: flangeDinBlindHighPage },
+      { title: 'DIN 2576 Slip-On and DIN 2632 Weld Neck', image: flangeDin2576Page },
+      { title: 'DIN 2633: Weld Neck, PN 16', image: flangeDin2633Page },
+      { title: 'DIN 2634 Weld Neck and DIN 2642 Loose Flange', image: flangeDin2634Page },
+      { title: 'DIN 2635: Weld Neck, PN 40', image: flangeDin2635Page },
+      { title: 'DIN 2527: ND 6, 10 & 16', image: flangeDinBlindLowPage },
+      { title: 'JIS B2220: 5K Flanges', image: flangeJis5kPage },
+      { title: 'JIS B2220: 10K Flanges', image: flangeJis10kPage },
+    ],
   },
   {
     id: 'category-17',
@@ -95,6 +138,9 @@ export const productCategories = [
     imageAlt: 'Stainless steel forged elbow, tee, coupling and union fittings on a clean studio background',
     description:
       'Forged fittings are pipe fittings formed from forged metal for change of direction, branching and connection in piping systems. They are manufactured in-house under IBR. Individual variants, materials and sizes are confirmed for each enquiry.',
+    catalogue: [
+      { title: 'Flanges & Forged Fittings: Materials & Range', image: flangeOverviewPage },
+    ],
   },
 
   // Supplied By Us — Premium Trading Division
