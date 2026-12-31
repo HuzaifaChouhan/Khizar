@@ -11,20 +11,6 @@ import pipesImage from '../assets/images/products/stainless-steel-pipes.jpg'
 import valvesImage from '../assets/images/products/valves-category.jpg'
 import boilerPartsImage from '../assets/images/products/boiler-parts-accessories.jpg'
 import qualityImage from '../assets/images/decor/clients-quality.jpg'
-import hpclLogo from '../assets/images/clients/hpcl.webp'
-import aryanLogo from '../assets/images/clients/aryan-boilers.webp'
-import radiantLogo from '../assets/images/clients/radiant-boilers.webp'
-import iblLogo from '../assets/images/clients/ibl-group.webp'
-import teLogo from '../assets/images/clients/te.webp'
-import energypackLogo from '../assets/images/clients/energypack.webp'
-import rdThermLogo from '../assets/images/clients/rd-therm.webp'
-import hibachiLogo from '../assets/images/clients/hibachi.webp'
-import jaiHindLogo from '../assets/images/clients/jai-hind.webp'
-import lotusLogo from '../assets/images/clients/lotus-boilers.webp'
-import shirazLogo from '../assets/images/clients/shiraz-group.webp'
-import rossLogo from '../assets/images/clients/ross.webp'
-import balkrishnaLogo from '../assets/images/clients/balkrishna-boilers.webp'
-import sunLogo from '../assets/images/clients/sun-boilers.webp'
 
 // Company content on this page comes from official KHIZAR FORGE AND FITTINGS
 // information. Do not add claims that the company has not confirmed.
@@ -273,23 +259,136 @@ export const clientsLogos = {
   },
 }
 
-// Clients shown on the Clients page. Each entry needs: id, name and logo.
-// Optional: logoAlt and category.
+// Clients shown on the Clients page, in this order.
+// To add one: put the logo in src/assets/images/clients/ and add a line below
+// with its file name and the company name.
+const logoFiles = import.meta.glob('../assets/images/clients/*', { eager: true, import: 'default' })
+
+function client(file, name) {
+  return { id: file, name, logo: logoFiles[`../assets/images/clients/${file}`] }
+}
+
 export const clients = [
-  { id: 'hpcl', name: 'Hindustan Petroleum', logo: hpclLogo },
-  { id: 'aryan-boilers', name: 'Aryan Boilers', logo: aryanLogo },
-  { id: 'radiant-boilers', name: 'Radiant Boilers', logo: radiantLogo },
-  { id: 'ibl-group', name: 'IBL Group of Companies', logo: iblLogo },
-  { id: 'te', name: 'TE', logo: teLogo },
-  { id: 'energypack', name: 'Energypack', logo: energypackLogo },
-  { id: 'rd-therm', name: 'R & D Therm', logo: rdThermLogo },
-  { id: 'hibachi', name: 'Hibachi Engineering Pvt. Ltd.', logo: hibachiLogo },
-  { id: 'jai-hind', name: 'Jai Hind Welding and Boiler Repair Works', logo: jaiHindLogo },
-  { id: 'lotus-boilers', name: 'Lotus Boilers & Pressure Vessels Pvt. Ltd.', logo: lotusLogo },
-  { id: 'shiraz-group', name: 'Shiraz Group', logo: shirazLogo },
-  { id: 'ross', name: 'Ross', logo: rossLogo },
-  { id: 'balkrishna-boilers', name: 'Balkrishna Boilers Pvt. Ltd.', logo: balkrishnaLogo },
-  { id: 'sun-boilers', name: 'Sun Boilers', logo: sunLogo },
+  client('hpcl.webp', 'Hindustan Petroleum'),
+  client('aryan-boilers.webp', 'Aryan Boilers'),
+  client('radiant-boilers.webp', 'Radiant Boilers'),
+  client('ibl-group.webp', 'IBL Group of Companies'),
+  client('te.webp', 'TE'),
+  client('energypack.webp', 'Energypack'),
+  client('rd-therm.webp', 'R & D Therm'),
+  client('hibachi.webp', 'Hibachi Engineering Pvt. Ltd.'),
+  client('jai-hind.webp', 'Jai Hind Welding and Boiler Repair Works'),
+  client('lotus-boilers.webp', 'Lotus Boilers & Pressure Vessels Pvt. Ltd.'),
+  client('shiraz-group.webp', 'Shiraz Group'),
+  client('ross.webp', 'Ross'),
+  client('balkrishna-boilers.webp', 'Balkrishna Boilers Pvt. Ltd.'),
+  client('sun-boilers.webp', 'Sun Boilers'),
+  client('bajaj-power-equipments.webp', 'Bajaj Power Equipments'),
+  client('cbl.webp', 'CBL'),
+  client('cethar-engineering.webp', 'Cethar Engineering'),
+  client('dehu.webp', 'Dehu'),
+  client('forbes-marshall.webp', 'Forbes Marshall'),
+  client('chintamani-engineering-industries.webp', 'Chintamani Engineering Industries'),
+  client('industrial-boilers-ltd.webp', 'Industrial Boilers Ltd.'),
+  client('igema.webp', 'IGEMA'),
+  client('isaac-boilers.webp', 'Isaac Boilers'),
+  client('lloyds-engineering-works.webp', 'Lloyds Engineering Works'),
+  client('leser.webp', 'LESER'),
+  client('isgec.webp', 'ISGEC'),
+  client('maxima.webp', 'Maxima'),
+  client('me-energy.webp', 'ME Energy'),
+  client('mtc.webp', 'MTC'),
+  client('client-gear-m.webp', ''),
+  client('mukund-boilers.webp', 'Mukund Boilers'),
+  client('privilege-biksons-boilers.webp', 'Privilege Biksons Boilers'),
+  client('p-r-engineering-works.webp', 'P. R. Engineering Works'),
+  client('rakhoh-industries.webp', 'Rakhoh Industries'),
+  client('shree-laxmi-technowell.webp', 'Shree-Laxmi Technowell'),
+  client('sgm-boilers.webp', 'SGM Boilers'),
+  client('super-steamboiler.webp', 'Super Steamboiler'),
+  client('tkil-industries.webp', 'TKIL Industries'),
+  client('thermax.webp', 'Thermax'),
+  client('trust-well-engineers.webp', 'Trust Well Engineers'),
+  client('forbes-vyncke.webp', 'Forbes Vyncke'),
+  client('tpp-boilers.webp', 'TPP Boilers'),
+  client('vr-boilers.webp', 'VR Boilers'),
+  client('ntpc.webp', 'NTPC'),
+  client('bpscl.webp', 'BPSCL'),
+  client('cesc.webp', 'CESC'),
+  client('nspcl.webp', 'NSPCL'),
+  client('mahagenco.webp', 'Mahagenco'),
+  client('inland-ash-products.webp', 'Inland Ash Products'),
+  client('cseb.webp', 'CSEB'),
+  client('tata-power.webp', 'Tata Power'),
+  client('wbpdcl.webp', 'WBPDCL'),
+  client('torrent-power.webp', 'Torrent Power'),
+  client('kalpataru-power-transmission.webp', 'Kalpataru Power Transmission'),
+  client('shreeji-group.webp', 'Shreeji Group'),
+  client('jsw-energy.webp', 'JSW Energy'),
+  client('shalivahana-green-energy.webp', 'Shalivahana Green Energy'),
+  client('nava-bharat-ventures.webp', 'Nava Bharat Ventures'),
+  client('jsw.webp', 'JSW'),
+  client('sree-metaliks.webp', 'Sree Metaliks'),
+  client('sail.webp', 'SAIL'),
+  client('sunflag-steel.webp', 'Sunflag Steel'),
+  client('uttam.webp', 'Uttam'),
+  client('bhilai-steel-plant.webp', 'Bhilai Steel Plant'),
+  client('minera.webp', 'Minera'),
+  client('posco-maharashtra.webp', 'POSCO Maharashtra'),
+  client('jindal-steel.webp', 'Jindal Steel'),
+  client('bhushan-power-steel.webp', 'Bhushan Power & Steel'),
+  client('shyam-metalics.webp', 'Shyam Metalics'),
+  client('lloyds-metals.webp', 'Lloyds Metals'),
+  client('essar.webp', 'Essar'),
+  client('msp.webp', 'MSP'),
+  client('srikalahasthi-pipes.webp', 'Srikalahasthi Pipes'),
+  client('shree-cement.webp', 'Shree Cement'),
+  client('ultratech-cement.webp', 'UltraTech Cement'),
+  client('dalmia-bharat-cement.webp', 'Dalmia Bharat Cement'),
+  client('vicat.webp', 'Vicat'),
+  client('jk-cement.webp', 'JK Cement'),
+  client('ambuja-cement.webp', 'Ambuja Cement'),
+  client('acc.webp', 'ACC'),
+  client('amrit-cement.webp', 'Amrit Cement'),
+  client('shree-digvijay-cement.webp', 'Shree Digvijay Cement'),
+  client('parasakti-cement.webp', 'Parasakti Cement'),
+  client('adhunik.webp', 'Adhunik'),
+  client('century-cement.webp', 'Century Cement'),
+  client('gail.webp', 'GAIL'),
+  client('indianoil.webp', 'IndianOil'),
+  client('kesoram-rayon.webp', 'Kesoram Rayon'),
+  client('grasim.webp', 'Grasim'),
+  client('raymond.webp', 'Raymond'),
+  client('astron-paper.webp', 'Astron Paper'),
+  client('bilt.webp', 'BILT'),
+  client('international-paper.webp', 'International Paper'),
+  client('jk-paper.webp', 'JK Paper'),
+  client('daman-ganga-group.webp', 'Daman Ganga Group'),
+  client('godavari-pulp-and-paper-mills.webp', 'Godavari Pulp and Paper Mills'),
+  client('vedanta.webp', 'Vedanta'),
+  client('hindustan-zinc.webp', 'Hindustan Zinc'),
+  client('saint-gobain.webp', 'Saint-Gobain'),
+  client('patanjali.webp', 'Patanjali'),
+  client('himatsingka.webp', 'Himatsingka'),
+  client('jai-balaji-group.webp', 'Jai Balaji Group'),
+  client('jk-tyre.webp', 'JK Tyre'),
+  client('meghmani-finechem.webp', 'Meghmani Finechem'),
+  client('gnfc.webp', 'GNFC'),
+  client('pacl.webp', 'PACL'),
+  client('jubilant-life-sciences.webp', 'Jubilant Life Sciences'),
+  client('aarti-industries.webp', 'Aarti Industries'),
+  client('ub-group.webp', 'UB Group'),
+  client('hindalco.webp', 'Hindalco'),
+  client('jaypee-group.webp', 'Jaypee Group'),
+  client('s-r-rungta-group.webp', 'S R Rungta Group'),
+  client('b-k-birla-group.webp', 'B K Birla Group'),
+  client('bhel.webp', 'BHEL'),
+  client('praj.webp', 'Praj'),
+  client('ipca.webp', 'Ipca'),
+  client('acb-india.webp', 'ACB (India)'),
+  client('ceat.webp', 'CEAT'),
+  client('laxmi-organic-industries.webp', 'Laxmi Organic Industries'),
+  client('privi-speciality-chemicals.webp', 'Privi Speciality Chemicals'),
 ]
 
 export const clientsCta = {

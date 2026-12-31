@@ -488,13 +488,13 @@ function ClientLogoShowcase() {
 }
 
 /**
- * Responsive logo grid: 2 columns on mobile, 3 on tablet, 4 to 6 on desktop.
+ * Compact logo grid: 3 columns on mobile, 4 on tablet, 6 to 8 on desktop.
  */
 function ClientGrid({ clients = [] }) {
   return (
-    <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:max-w-none xl:grid-cols-6">
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6 xl:grid-cols-8">
       {clients.map((client, index) => (
-        <Reveal key={client.id} delay={index * 0.05} className="h-full">
+        <Reveal key={client.id} delay={(index % 8) * 0.04} className="h-full">
           <ClientLogoCard client={client} />
         </Reveal>
       ))}
@@ -508,23 +508,23 @@ function ClientGrid({ clients = [] }) {
  */
 function ClientLogoCard({ client }) {
   return (
-    <article className="group relative flex h-full flex-col items-center overflow-hidden rounded-sm border border-slate-200 bg-white p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_20px_40px_-22px_rgba(11,22,40,0.35)] sm:p-6">
+    <article className="group relative flex h-full flex-col items-center overflow-hidden rounded-sm border border-slate-200 bg-white p-2 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_20px_40px_-22px_rgba(11,22,40,0.35)] sm:p-3">
       <span
         className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100"
         aria-hidden="true"
       />
 
-      <div className="flex min-h-[84px] w-full flex-1 items-center justify-center">
+      <div className="flex min-h-[68px] w-full flex-1 items-center justify-center">
         <img
           src={client.logo}
-          alt={client.logoAlt || `${client.name} logo`}
+          alt={client.logoAlt || (client.name ? `${client.name} logo` : 'Client logo')}
           loading="lazy"
-          className="max-h-24 w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="max-h-16 w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       </div>
 
       {client.name && (
-        <h3 className="mt-4 font-display text-sm font-bold leading-snug text-navy sm:text-base">
+        <h3 className="mt-2 font-display text-[11px] font-semibold leading-snug text-navy sm:text-xs">
           {client.name}
         </h3>
       )}
