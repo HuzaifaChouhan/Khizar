@@ -11,6 +11,20 @@ import pipesImage from '../assets/images/products/stainless-steel-pipes.jpg'
 import valvesImage from '../assets/images/products/valves-category.jpg'
 import boilerPartsImage from '../assets/images/products/boiler-parts-accessories.jpg'
 import qualityImage from '../assets/images/decor/clients-quality.jpg'
+import hpclLogo from '../assets/images/clients/hpcl.webp'
+import aryanLogo from '../assets/images/clients/aryan-boilers.webp'
+import radiantLogo from '../assets/images/clients/radiant-boilers.webp'
+import iblLogo from '../assets/images/clients/ibl-group.webp'
+import teLogo from '../assets/images/clients/te.webp'
+import energypackLogo from '../assets/images/clients/energypack.webp'
+import rdThermLogo from '../assets/images/clients/rd-therm.webp'
+import hibachiLogo from '../assets/images/clients/hibachi.webp'
+import jaiHindLogo from '../assets/images/clients/jai-hind.webp'
+import lotusLogo from '../assets/images/clients/lotus-boilers.webp'
+import shirazLogo from '../assets/images/clients/shiraz-group.webp'
+import rossLogo from '../assets/images/clients/ross.webp'
+import balkrishnaLogo from '../assets/images/clients/balkrishna-boilers.webp'
+import sunLogo from '../assets/images/clients/sun-boilers.webp'
 
 // Company content on this page comes from official KHIZAR FORGE AND FITTINGS
 // information. Do not add claims that the company has not confirmed.
@@ -259,10 +273,24 @@ export const clientsLogos = {
   },
 }
 
-// Add verified client entries here. Each entry needs: id, name, logo, logoAlt
-// and an optional verified category.
-// Example: { id: 'client-1', name: '[Client Name]', logo: clientLogo, logoAlt: '[Client Logo]', category: '[Verified Category]' }
-export const clients = []
+// Clients shown on the Clients page. Each entry needs: id, name and logo.
+// Optional: logoAlt and category.
+export const clients = [
+  { id: 'hpcl', name: 'Hindustan Petroleum', logo: hpclLogo },
+  { id: 'aryan-boilers', name: 'Aryan Boilers', logo: aryanLogo },
+  { id: 'radiant-boilers', name: 'Radiant Boilers', logo: radiantLogo },
+  { id: 'ibl-group', name: 'IBL Group of Companies', logo: iblLogo },
+  { id: 'te', name: 'TE', logo: teLogo },
+  { id: 'energypack', name: 'Energypack', logo: energypackLogo },
+  { id: 'rd-therm', name: 'R & D Therm', logo: rdThermLogo },
+  { id: 'hibachi', name: 'Hibachi Engineering Pvt. Ltd.', logo: hibachiLogo },
+  { id: 'jai-hind', name: 'Jai Hind Welding and Boiler Repair Works', logo: jaiHindLogo },
+  { id: 'lotus-boilers', name: 'Lotus Boilers & Pressure Vessels Pvt. Ltd.', logo: lotusLogo },
+  { id: 'shiraz-group', name: 'Shiraz Group', logo: shirazLogo },
+  { id: 'ross', name: 'Ross', logo: rossLogo },
+  { id: 'balkrishna-boilers', name: 'Balkrishna Boilers Pvt. Ltd.', logo: balkrishnaLogo },
+  { id: 'sun-boilers', name: 'Sun Boilers', logo: sunLogo },
+]
 
 export const clientsCta = {
   title: 'Looking for Reliable Industrial Piping Solutions?',

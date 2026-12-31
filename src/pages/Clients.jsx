@@ -519,7 +519,7 @@ function ClientLogoCard({ client }) {
           src={client.logo}
           alt={client.logoAlt || `${client.name} logo`}
           loading="lazy"
-          className="max-h-16 w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="max-h-24 w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       </div>
 
