@@ -140,6 +140,9 @@ export default function ProductCategory() {
 const roundButton =
   'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-muted'
 
+// How long each image stays before the carousel moves on.
+const SLIDE_DELAY_MS = 3000
+
 // The category photo first, then any catalogue pages.
 function getSlides(category) {
   const photo = category.image
@@ -163,7 +166,20 @@ function getSlides(category) {
 function Gallery({ slides }) {
   const [index, setIndex] = useState(0)
   const [viewerOpen, setViewerOpen] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [keyboardFocus, setKeyboardFocus] = useState(false)
   const slide = slides[index]
+  // Waits while someone is looking closely: mouse over it, tabbing through it, or full size.
+  const paused = hovered || keyboardFocus || viewerOpen
+
+  // Depends on index, so clicking an arrow restarts the 3 seconds.
+  useEffect(() => {
+    if (paused || slides.length < 2) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const timer = setTimeout(() => setIndex((index + 1) % slides.length), SLIDE_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [index, paused, slides.length])
 
   if (!slide) {
     return (
@@ -178,7 +194,13 @@ function Gallery({ slides }) {
   const arrowClass = `${roundButton} absolute top-1/2 -translate-y-1/2 border-navy/15 bg-white/90 text-navy shadow-md`
 
   return (
-    <div className="mt-8 overflow-hidden rounded-sm border border-slate-200 bg-white shadow-[0_24px_45px_-28px_rgba(11,22,40,0.4)]">
+    <div
+      className="mt-8 overflow-hidden rounded-sm border border-slate-200 bg-white shadow-[0_24px_45px_-28px_rgba(11,22,40,0.4)]"
+      onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(event) => setKeyboardFocus(event.target.matches(':focus-visible'))}
+      onBlur={() => setKeyboardFocus(false)}
+    >
       <div className="relative">
         <button
           type="button"
@@ -202,7 +224,7 @@ function Gallery({ slides }) {
       </div>
 
       <div className="flex items-center justify-between gap-4 border-t border-slate-200 px-4 py-3 text-sm">
-        <p className="font-semibold text-navy" aria-live="polite">
+        <p className="font-semibold text-navy" aria-live={paused ? 'polite' : 'off'}>
           {slide.title}
         </p>
         <p className="shrink-0 text-steel">
