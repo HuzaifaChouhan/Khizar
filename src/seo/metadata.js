@@ -3,7 +3,7 @@ import { productsData } from '../data/productsData.js'
 import { articlesData, featuredArticle } from '../data/articlesData.js'
 
 // Official company details only. Do not add unverified claims or addresses.
-export const SITE_URL = 'https://khizar-fittings.vercel.app'
+export const SITE_URL = 'https://www.khizarfittings.com'
 export const SITE_NAME = 'Khizar Forge and Fittings'
 export const COMPANY_NAME = 'KHIZAR FORGE AND FITTINGS'
 export const COMPANY_EMAIL = 'sales@khizarfittings.com'

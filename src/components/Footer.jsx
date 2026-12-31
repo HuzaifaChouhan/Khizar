@@ -109,6 +109,16 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} KHIZAR FORGE AND FITTINGS. All rights reserved.</p>
+          <p>
+            <a
+              href="https://www.husnoorinfotech.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 transition-colors hover:text-gold hover:underline"
+            >
+              © {year} Developed by Husnoor Infotech
+            </a>
+          </p>
           <p className="tracking-wide">Manufactured With Precision. Delivered With Trust.</p>
         </div>
       </div>
