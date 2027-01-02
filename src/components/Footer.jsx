@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import Logo from './Logo.jsx'
+import { addresses } from '../data/addresses.js'
 import { products } from '../data/products.js'
 import { NAV_LINKS } from '../data/navigation.js'
 
@@ -83,6 +84,20 @@ export default function Footer() {
                   <Mail size={15} className="shrink-0 text-gold" aria-hidden="true" />
                   sales@khizarfittings.com
                 </a>
+                <a
+                  href="mailto:sales@khizarfittings.com"
+                  className="inline-flex items-center gap-2.5 break-all text-muted transition-colors duration-300 hover:text-gold"
+                >
+                  <Mail size={15} className="shrink-0 text-gold" aria-hidden="true" />
+                  qc@khizarfittings.com
+                </a>
+                <a
+                  href="mailto:sales@khizarfittings.com"
+                  className="inline-flex items-center gap-2.5 break-all text-muted transition-colors duration-300 hover:text-gold"
+                >
+                  <Mail size={15} className="shrink-0 text-gold" aria-hidden="true" />
+                  sabir@khizarfittings.com
+                </a>
               </li>
               <li>
                 <a
@@ -90,13 +105,18 @@ export default function Footer() {
                   className="inline-flex items-center gap-2.5 text-muted transition-colors duration-300 hover:text-gold"
                 >
                   <Phone size={15} className="shrink-0 text-gold" aria-hidden="true" />
-                  9763603638
+                  +91 9763603638
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5 text-muted">
-                <MapPin size={15} className="shrink-0 text-gold" aria-hidden="true" />
-                Vasai, Mumbai, India
-              </li>
+              {addresses.map((address) => (
+                <li key={address.id} className="flex items-start gap-2.5 text-muted">
+                  <MapPin size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-white">{address.label}:</strong>{' '}
+                    {address.lines}
+                  </span>
+                </li>
+              ))}
             </ul>
 
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted">

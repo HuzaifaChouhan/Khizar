@@ -269,6 +269,7 @@ function client(file, name) {
 }
 
 export const clients = [
+  client('alfa-boilers.webp', 'Alfa Boilers Pvt. Ltd.'),
   client('hpcl.webp', 'Hindustan Petroleum'),
   client('aryan-boilers.webp', 'Aryan Boilers'),
   client('radiant-boilers.webp', 'Radiant Boilers'),

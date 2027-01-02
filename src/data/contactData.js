@@ -1,4 +1,5 @@
 import heroImage from '../assets/images/decor/contact-hero.jpg'
+import { addresses } from './addresses.js'
 
 // Company details come from official KHIZAR FORGE AND FITTINGS information.
 
@@ -14,11 +15,19 @@ export const contactInfo = {
   eyebrow: 'Contact Information',
   title: 'Get in Touch',
   description:
-    'Khizar Forge and Fittings is based in Vasai, Mumbai, India. Reach our team by phone or email.',
+    'Reach our team by phone or email, or visit our office or factory.',
   cards: [
-    { id: 'address', title: 'Location', value: 'Vasai, Mumbai, India' },
-    { id: 'phone', title: 'Phone Number', value: '9763603638' },
-    { id: 'email', title: 'Email Address', value: 'sales@khizarfittings.com' },
+    ...addresses.map((address) => ({
+      id: address.id,
+      title: `${address.label} Address`,
+      value: address.lines,
+    })),
+    { id: 'phone', title: 'Phone Number', value: '+91 9763603638' },
+    {
+      id: 'email',
+      title: 'Email Address',
+      value: ['sales@khizarfittings.com', 'qc@khizarfittings.com', 'sabir@khizarfittings.com'],
+    },
   ],
 }
 
@@ -30,11 +39,7 @@ export const contactEnquiry = {
 
 export const contactLocation = {
   eyebrow: 'Location',
-  title: 'Find Our Location',
-  description:
-    'Khizar Forge and Fittings is based in Vasai, Mumbai, India.',
-  locationLabel: 'Company Location',
-  location: 'Vasai, Mumbai, India',
+  title: 'Find Our Locations',
 }
 
 export const contactCta = {

@@ -13,13 +13,13 @@ export default function Clients() {
   return (
     <PageLayout>
       <ClientsHero />
+      <ClientLogoShowcase />
       <ClientsIntro />
       <ClientSegments />
       <ManufacturingDivision />
       <TradingDivision />
       <QualityCompliance />
       <ClientDifferentiators />
-      <ClientLogoShowcase />
       <ClientsCTA />
     </PageLayout>
   )
