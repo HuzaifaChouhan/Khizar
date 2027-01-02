@@ -10,7 +10,7 @@ export default function Logo({ variant = 'default' }) {
   return (
     <span
       className={`inline-flex shrink-0 items-center justify-center rounded-lg bg-white shadow-sm ${
-        isNavbar ? 'px-2 py-1.5' : 'px-3 py-2'
+        isNavbar ? 'px-2 py-1' : 'px-3 py-2'
       }`}
     >
       <img
@@ -18,7 +18,7 @@ export default function Logo({ variant = 'default' }) {
         alt="KHIZAR FORGE AND FITTINGS — Precision Engineering, Lasting Performance"
         width="654"
         height="268"
-        className={`w-auto ${isNavbar ? 'h-9 sm:h-10 xl:h-11 2xl:h-12' : 'h-12 sm:h-14'}`}
+        className={`w-auto ${isNavbar ? 'h-14 lg:h-12 xl:h-14 2xl:h-16' : 'h-16 sm:h-20'}`}
       />
     </span>
   )

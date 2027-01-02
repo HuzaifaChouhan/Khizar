@@ -137,7 +137,7 @@ const CATEGORY_SEO = {
   'socket-weld-fittings': {
     title: 'Socket Weld Fittings | Khizar Forge and Fittings',
     description:
-      'Socket weld fittings manufactured under IBR in Mumbai. Explore elbows, tees, couplings, unions and caps for compact welded pipe connections.',
+      'Socket weld fittings manufactured under IBR in Vasai, Mumbai. Explore elbows, tees, couplings, unions and caps for compact welded pipe connections.',
   },
   'threaded-fittings': {
     title: 'Threaded Fittings | Khizar Forge and Fittings',
@@ -147,17 +147,17 @@ const CATEGORY_SEO = {
   'forged-flanges': {
     title: 'Forged Flanges Manufacturer | Khizar Forge and Fittings',
     description:
-      'Forged flanges manufactured in-house under IBR by Khizar Forge and Fittings, Mumbai. Explore slip on, weld neck, blind, socket weld and threaded flanges.',
+      'Forged flanges manufactured in-house under IBR by Khizar Forge and Fittings, Vasai, Mumbai. Explore slip on, weld neck, blind, socket weld and threaded flanges.',
   },
   'plate-flanges': {
     title: 'Plate Flanges | Khizar Forge and Fittings',
     description:
-      'Plate flanges manufactured under IBR in Mumbai. Explore slip on, blind, spectacle blind and custom plate flanges made as per drawing.',
+      'Plate flanges manufactured under IBR in Vasai, Mumbai. Explore slip on, blind, spectacle blind and custom plate flanges made as per drawing.',
   },
   'forged-fittings': {
     title: 'Forged Fittings | Khizar Forge and Fittings',
     description:
-      'Forged fittings manufactured in-house under IBR by Khizar Forge and Fittings, Mumbai. Send your requirement for variants, materials and sizes.',
+      'Forged fittings manufactured in-house under IBR by Khizar Forge and Fittings, Vasai, Mumbai. Send your requirement for variants, materials and sizes.',
   },
   plates: {
     title: 'Industrial Plates Supplier | Khizar Forge and Fittings',
@@ -233,11 +233,10 @@ const organizationSchema = () => ({
   telephone: COMPANY_PHONE,
   address: {
     '@type': 'PostalAddress',
-    streetAddress:
-      'Ground Floor, Gala No. 21, Richard Compound, Manichapada, Opp. Shriram School, Pelhar',
-    addressLocality: 'Nallasopara East, Vasai-Virar',
+    streetAddress: 'R.C. Patel Chl, Behram Baug Road, Behind Khoja Jamat Khana',
+    addressLocality: 'Jogeshwari (W), Mumbai',
     addressRegion: 'Maharashtra',
-    postalCode: '401208',
+    postalCode: '400102',
     addressCountry: 'IN',
   },
 })
@@ -265,11 +264,10 @@ const localBusinessSchema = () => ({
   telephone: COMPANY_PHONE,
   address: {
     '@type': 'PostalAddress',
-    streetAddress:
-      'Ground Floor, Gala No. 21, Richard Compound, Manichapada, Opp. Shriram School, Pelhar',
-    addressLocality: 'Nallasopara East, Vasai-Virar',
+    streetAddress: 'R.C. Patel Chl, Behram Baug Road, Behind Khoja Jamat Khana',
+    addressLocality: 'Jogeshwari (W), Mumbai',
     addressRegion: 'Maharashtra',
-    postalCode: '401208',
+    postalCode: '400102',
     addressCountry: 'IN',
   },
 })

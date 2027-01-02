@@ -112,5 +112,5 @@ export const additionalInfo = {
   eyebrow: 'Company Information',
   title: 'Additional Information',
   content:
-    'From a single fitting to a full boiler package, Khizar Forge and Fittings delivers quality you can install with confidence.\nEmail: sales@khizarfittings.com  |  Phone: 9763603638\nOffice: Nallasopara East, Vasai-Virar  |  Factory: Jogeshwari (W), Mumbai',
+    'From a single fitting to a full boiler package, Khizar Forge and Fittings delivers quality you can install with confidence.\nEmail: sales@khizarfittings.com  |  Phone: 9763603638\nOffice: Jogeshwari (W), Mumbai  |  Factory: Nallasopara East, Vasai-Virar',
 }

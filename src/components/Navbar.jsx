@@ -109,7 +109,7 @@ export default function Navbar() {
       >
         <div
           className={`container-x flex items-center justify-between gap-4 transition-all duration-500 xl:px-6 ${
-            scrolled ? 'h-[64px] lg:h-[76px]' : 'h-[72px] sm:h-[76px] lg:h-[84px]'
+            scrolled ? 'h-[72px] lg:h-[84px]' : 'h-[80px] lg:h-[92px]'
           }`}
         >
           <Link

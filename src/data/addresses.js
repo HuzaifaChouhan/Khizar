@@ -5,12 +5,12 @@ export const addresses = [
     id: 'office',
     label: 'Office',
     lines:
-      'Ground Floor, Gala No. 21, Richard Compound, Manichapada, Opp. Shriram School, Pelhar, Nallasopara East, Vasai-Virar, Palghar, Maharashtra - 401208, India',
+      'R.C. Patel Chl, Behram Baug Road, Behind Khoja Jamat Khana, Jogeshwari (W), Mumbai - 400102, India',
   },
   {
     id: 'factory',
     label: 'Factory',
     lines:
-      'R.C. Patel Chl, Behram Baug Road, Behind Khoja Jamat Khana, Jogeshwari (W), Mumbai - 400102, India',
+      'Ground Floor, Gala No. 21, Richard Compound, Manichapada, Opp. Shriram School, Pelhar, Nallasopara East, Vasai-Virar, Palghar, Maharashtra - 401208, India',
   },
 ]
